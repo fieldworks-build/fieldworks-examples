@@ -23,7 +23,9 @@ print(f"include_tools scope:     {server.include_tools}")
 resolved = resolve_tools(server, SERVER_TOOLS["control"])
 print(f"specialist actually sees: {resolved}")
 assert "force_execute" not in resolved
-print("force_execute is not in the resolved tool list — the specialist has no way to call it.")
+print(
+    "force_execute is not in the resolved tool list — the specialist has no way to call it."
+)
 
 print()
 args = merge_call_args(server, {"target": "Chlorine_01", "value": "2.8"})
