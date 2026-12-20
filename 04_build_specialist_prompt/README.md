@@ -44,6 +44,14 @@ Known fault modes for Centrifugal Pump:
 Diagnose using the available data. For any attribute marked NOT INSTRUMENTED,
 state explicitly that the equipment lacks that sensor and adjust your diagnostic
 scope accordingly. Do not invent readings for unbound attributes.
+
+── Output format ──────────────────────────────────────────────────────────────
+End your response with this block exactly:
+FINDINGS:
+Status: Normal | Anomaly Detected | Fault Detected
+Confidence: 0.0–1.0
+Key observations:
+- [bullet points]
 ```
 
-Every line here — equipment names, monitored attributes with units and normal ranges, fault modes, even the "don't invent readings" instruction — comes from `topology.yaml`, not from hand-authored prompt text. Add a third pump to the fixture and rerun: a third `###` section appears with no code changes. That's the whole claim of Part II of the Fieldworks spec in one script.
+Every line above the output format — equipment names, monitored attributes with units and normal ranges, fault modes, even the "don't invent readings" instruction — comes from `topology.yaml`, not from hand-authored prompt text. The closing FINDINGS block is the same for every specialist: it is the verdict template from `fieldworks.agents.verdict` (spec Part III, Verdict Blocks), which `parse()` reads back. Add a third pump to the fixture and rerun: a third `###` section appears with no code changes. That's the whole claim of Part II of the Fieldworks spec in one script.

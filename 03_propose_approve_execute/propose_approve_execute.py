@@ -34,7 +34,9 @@ OPERATOR = {"operator_id": "alice", "auth_method": "user"}
 def execute(action: ProposedAction) -> None:
     """Stand-in for the real write — a fake MCP tool call the agent would
     make after approval. Never called on the denied path."""
-    print(f"    -> EXECUTED: {action.action_type} on {action.target} = {action.value!r}")
+    print(
+        f"    -> EXECUTED: {action.action_type} on {action.target} = {action.value!r}"
+    )
 
 
 async def run_proposal(
@@ -69,7 +71,9 @@ async def run_proposal(
     # The agent's propose_action call blocks here until an operator decides —
     # this is the intercept. There is no execution tool the agent can reach
     # in the meantime.
-    wait_task = asyncio.create_task(registry.await_decision(action.action_id, timeout=5))
+    wait_task = asyncio.create_task(
+        registry.await_decision(action.action_id, timeout=5)
+    )
     await asyncio.sleep(0)  # let await_decision register before we resolve it
     print(f"operator decides: {operator_decision}")
     registry.resolve(action.action_id, operator_decision)
@@ -94,7 +98,9 @@ async def run_proposal(
     if decision == "approved":
         execute(action)
     else:
-        print("    -> NOT executed. Denial recorded with the same fidelity as approval.")
+        print(
+            "    -> NOT executed. Denial recorded with the same fidelity as approval."
+        )
 
 
 def run_autonomous(audit: AuditLog, events: ActionEventStore, args: dict) -> None:
