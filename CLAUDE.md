@@ -11,7 +11,7 @@ Small standalone examples, each proving one fieldworks-core primitive in isolati
 5. **Review** against `REVIEW.md` before merge.
 6. **Parallel work**: one issue per git worktree (`claude --worktree gh-<n>`), and only when the plans touch different files.
 
-Hooks in `.claude/hooks/` read `.claude/workflow.json`: black runs on every edited `.py`, `*/target/` is never edited, and the examples' READMEs can't be edited while `.claude/state/tests-locked` exists.
+The skills and hooks come from the `dev-workflow` plugin, which `.claude/settings.json` enables. Install it once per machine: `claude plugin marketplace add smslavin/dev-workflow`, then `claude plugin install dev-workflow@dev-workflow`. Its hooks read `.claude/workflow.json`: black runs on every edited `.py`, `*/target/` is never edited, and the examples' READMEs can't be edited while `.claude/state/tests-locked` exists.
 
 ## Rules
 
