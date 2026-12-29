@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  # The examples use the latest published fieldworks-core and mqtt-mcp, so
+  # their output can change without a commit here (#5).
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Naming bash turns on pipefail. Without it, a step that pipes into tee
+# passes when the command before the pipe fails.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  examples:
+    name: Examples match their READMEs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: astral-sh/setup-uv@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      # No cache: every run must get the versions a new user would.
+      - name: Install fieldworks-core and black
+        run: scripts/verify.sh --setup
+
+      - name: Install mqtt-mcp
+        run: cargo install mqtt-mcp
+
+      # A first build can outlast check_examples.py's 300 s limit per command.
+      - name: Build example 09
+        run: cargo build --locked
+        working-directory: 09_hello_adapter
+
+      - name: Versions used
+        run: |
+          uv pip list --python .venv | grep -E '^(fieldworks-core|black) '
+          cargo install --list | grep '^mqtt-mcp '
+
+      # A skipped example passes the check, so fail on one here.
+      - name: verify.sh
+        run: |
+          scripts/verify.sh | tee report.txt
+          ! grep '^SKIP' report.txt

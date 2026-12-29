@@ -69,7 +69,7 @@ Issue: #7 · Status: accepted · Accepted: 2026-12-29
 
 - `CLAUDE.md`, Testing: replace "No CI runs these checks yet." with:
 
-  > CI (`.github/workflows/ci.yml`) runs them on every pull request and push to `main`, and every Monday against the latest published fieldworks-core and mqtt-mcp. If the Monday run fails, a dependency changed the output: update the README, or report the change to that repo. Don't loosen the check.
+  > CI (`.github/workflows/ci.yml`) runs these checks on every pull request and push to `main`, and every Monday against the latest published fieldworks-core and mqtt-mcp. If the Monday run fails, a dependency changed the output: update the README, or report the change to that repo. Don't loosen the check.
 
 No example, README or script changes.
 
