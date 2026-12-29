@@ -28,4 +28,4 @@ scripts/verify.sh 04 09    # only those examples
 scripts/verify.sh --setup  # .venv from requirements.txt
 ```
 
-Healthy output ends with `VERIFY OK` (9 OK in ~5s once 09 is built). `09_hello_adapter` is Rust and needs the `mqtt-mcp` binary (`cargo install mqtt-mcp`, or `MQTT_MCP_BIN`); without it the check reports `SKIP` for 09. No CI runs these checks yet.
+Healthy output ends with `VERIFY OK` (9 OK in ~5s once 09 is built). `09_hello_adapter` is Rust and needs the `mqtt-mcp` binary (`cargo install mqtt-mcp`, or `MQTT_MCP_BIN`); without it the check reports `SKIP` for 09. CI (`.github/workflows/ci.yml`) runs these checks on every pull request and push to `main`, and every Monday against the latest published fieldworks-core and mqtt-mcp. If the Monday run fails, a dependency changed the output: update the README, or report the change to that repo. Don't loosen the check.
