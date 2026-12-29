@@ -11,7 +11,7 @@
 This crate doesn't vendor or path-depend on the adapter — it looks for an `mqtt-mcp` binary the same way a real deployment would.
 
 ```bash
-cargo install --git https://github.com/fieldworks-build/fieldworks-adapters mqtt-mcp
+cargo install mqtt-mcp   # 1.1.0 or later
 ```
 
 For local iteration against an unreleased adapter change, build from a sibling checkout instead and point at it directly:
@@ -40,9 +40,10 @@ calling read_tag('factory/pump01/flow_rate')...
 
 VQT envelope:
 {
-  "quality": "good",
+  "quality": "uncertain",
+  "stale": true,
   "tag_id": "factory/pump01/flow_rate",
-  "timestamp": "2026-07-12T22:08:55.457Z",
+  "timestamp": "2026-12-29T20:46:04.554Z",
   "units": "gpm",
   "value": 312.7
 }
@@ -51,5 +52,7 @@ VQT envelope:
 ## What this is actually proving
 
 `mqtt-mcp` has no embedded test broker of its own — its integration tests require a live one via `MQTT_TEST_HOST`. This example provides that broker itself, in-process, via `rumqttd` (`Broker::new(config).start()` blocks, so it runs on a dedicated OS thread). It seeds a *retained* MQTT message before calling `read_tag`, because `read_tag` subscribes and waits up to 10 seconds for a message — retained delivery is what makes that deterministic instead of racing a live publish against the subscribe window.
+
+That is also why the reading isn't `good`. The broker kept the value from before `mqtt-mcp` subscribed, so nothing says that the pump still reports it. The adapter marks it `"stale": true` with quality `uncertain` (spec Part I, Old values). The timestamp is when the adapter received the value, not when it was measured.
 
 The MCP side is the more novel part for this repo: every other example calls `fieldworks-core` in-process from Python. `mqtt-mcp` is a Rust binary that speaks MCP over stdio, so this example spawns it as a real subprocess (`rmcp::transport::TokioChildProcess`) and drives it as a genuine MCP client (`().serve(transport)`, then `call_tool`) — the same shape any real MCP host (an agent runtime, an aggregator) would use to talk to it. Nothing about the adapter is faked; only the broker and the seed value are.
