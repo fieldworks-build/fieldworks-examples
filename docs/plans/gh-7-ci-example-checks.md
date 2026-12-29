@@ -1,6 +1,6 @@
 # Plan: Run the example checks in CI, and on a schedule
 
-Issue: #7 · Status: accepted · Accepted: 2026-12-29
+Issue: #7 · Status: done · Accepted: 2026-12-29
 
 ## Intent
 `scripts/verify.sh` only runs by hand, so a README goes stale unnoticed when fieldworks-core or mqtt-mcp changes what an example prints (#5). CI should run it on every pull request and push to `main`, and once a week for releases that come without a commit here.
@@ -103,3 +103,6 @@ none.
 - After the merge, a run started by hand on `main` passes.
 
 ## Changes during build
+- The workflow went in as planned. The first pull request run took 2.5 minutes: nine `OK`, no `SKIP`, on fieldworks-core 1.13.1, mqtt-mcp 1.1.0 and black 26.12.0.
+- Both failure cases exit 1 locally: mqtt-mcp hidden, and one wrong line in 04's README.
+- After the merge, the push run and a run started by hand on `main` both passed, with nine `OK` and no `SKIP`. The first scheduled run is due on 2027-01-04.
