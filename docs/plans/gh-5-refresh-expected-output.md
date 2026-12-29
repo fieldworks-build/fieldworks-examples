@@ -1,6 +1,6 @@
 # Plan: Update the sample Specialist prompt for the Affected units line
 
-Issue: #5 · Status: accepted · Accepted: 2026-12-29
+Issue: #5 · Status: done · Accepted: 2026-12-29
 
 ## Intent
 On a new install, `04_build_specialist_prompt` prints something other than its README shows. The README should show real output from the current fieldworks-core, and every other README should match what its example prints today.
@@ -57,3 +57,5 @@ none. The spec (v0.10), core 1.13.1 and the adapters are released.
 - `git diff` shows no change to any `.py`, `.rs` or `.yaml` file.
 
 ## Changes during build
+- Upgraded the existing `.venv` in place instead of rebuilding it with `--setup`. It now holds core 1.13.1.
+- `scripts/verify.sh`: nine examples `OK`, none skipped, `VERIFY OK`, on core 1.13.1 and mqtt-mcp 1.1.0.
